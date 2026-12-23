@@ -1,0 +1,83 @@
+@font-face{font-family:Rotulo;src:url(fonts/bungee.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Texto;src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--anil:#1A1446;--cal:#fff;--mapa:#E6EAF0;--color:var(--anil);--tinta:#fff}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-columns:minmax(400px,34vw) 1fr;font:400 1.0625rem/1.45 Texto,system-ui,sans-serif;color:var(--anil)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,p,ol{margin:0;padding:0}
+
+#panel{height:100vh;overflow-y:auto;background:var(--color);color:var(--tinta);outline:0;position:relative}
+#mapa{height:100vh;background:var(--mapa);z-index:0}
+
+/* Portada: cuatro bardas pintadas */
+.portada{min-height:100%;display:flex;flex-direction:column}
+.intro{padding:28px 28px 30px}
+.marca{font-weight:700;margin-bottom:30px}
+h1{font:400 clamp(2rem,3.1vw,3rem)/1 Rotulo,Impact,sans-serif;text-wrap:balance}
+.intro p:last-child{margin-top:16px;max-width:38ch}
+.barda{flex:1;min-height:112px;width:100%;border:0;padding:16px 28px;text-align:left;background:var(--c);color:var(--t);display:flex;flex-direction:column;justify-content:center;transition:padding-left .18s}
+.barda:hover,.barda:focus-visible{padding-left:44px}
+.barda:focus-visible{outline-offset:-6px}
+.barda b{font:400 clamp(1.55rem,2.35vw,2.15rem)/1.05 Rotulo,Impact,sans-serif}
+.barda span{margin-top:5px}
+
+/* Detalle */
+.detalle{padding:20px 28px 0}
+.volver{background:none;border:0;padding:8px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+h2{font:400 clamp(2.1rem,3.7vw,3.5rem)/1 Rotulo,Impact,sans-serif;margin:22px 0 12px;overflow-wrap:anywhere}
+.gancho{font-size:1.25rem;line-height:1.35;max-width:32ch}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:24px 0 30px}
+.datos dt{font-weight:700}.datos dd{margin:0}
+h3{font-size:1.25rem;margin:0 0 12px}
+.paradas{list-style:none;margin-bottom:34px}
+.paradas li{position:relative}
+.paradas li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:-8px;width:4px;background:currentColor}
+.paradas button{width:100%;background:none;border:0;padding:8px 0;display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center;text-align:left;min-height:58px}
+.paradas button:hover .n{text-decoration:underline;text-underline-offset:4px}
+.paradas .n{font-weight:600;line-height:1.25;display:block}
+.paradas small{font-size:.9375rem}
+.comida .n{font-weight:800;font-size:1.2rem}
+.picto{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--tinta);color:var(--color);position:relative;z-index:1}
+.picto svg{width:24px;height:24px;display:block}
+.activa .picto{box-shadow:0 0 0 3px var(--color),0 0 0 6px var(--tinta)}
+
+.reserva{background:var(--cal);color:var(--anil);margin:0 -28px;padding:28px 28px 34px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:600;display:block}
+input,select{display:block;width:100%;height:50px;margin-top:6px;padding:0 12px;border:2px solid var(--anil);border-radius:8px;background:#fff}
+.accion{display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:8px;background:var(--anil);color:#fff;font-weight:700;font-size:1.125rem}
+.accion:hover{background:#2D2470}
+.aviso{margin-top:12px;font-size:.9375rem;white-space:pre-line}
+.fija{position:sticky;bottom:0;margin:0 -28px;padding:12px 28px;background:var(--color);z-index:3}
+.fija .accion{margin:0;background:var(--tinta);color:var(--color)}
+.fija.oculta{visibility:hidden}
+
+/* Mapa */
+.leaflet-container{font:inherit}
+.leaflet-tile-pane{filter:saturate(.4) contrast(1.04)}
+.rotulo{width:max-content!important;height:auto!important}
+.rotulo span{display:block;transform:translate(-50%,-50%);background:var(--c);color:var(--t);font:400 1.0625rem/1 Rotulo,Impact,sans-serif;padding:11px 13px 10px;border-radius:7px;box-shadow:0 0 0 3px #fff}
+.rotulo:hover{z-index:9999!important}
+.pin .picto{width:100%;height:100%;background:var(--color);color:var(--tinta);box-shadow:0 0 0 3px #fff}
+.pin.es-comida .picto{border-radius:50%}
+.pin.activa .picto{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--anil)}
+.leaflet-tooltip{font-size:.9375rem;font-weight:600;color:var(--anil);border:0;box-shadow:0 1px 5px #1a144640}
+.leyenda{background:#fff;color:var(--anil);padding:10px 14px;border-radius:8px;font-size:.9375rem;line-height:1.6}
+.leyenda i{display:inline-block;width:22px;height:5px;margin-right:9px;vertical-align:middle}
+
+@media(max-width:800px){
+  html,body{height:auto}
+  body{display:flex;flex-direction:column}
+  #mapa{order:-1;height:42vh;height:42svh;position:sticky;top:0}
+  #panel{height:auto;overflow:visible;z-index:1}
+  .intro{padding:24px 20px 26px}.marca{margin-bottom:14px}
+  .barda{padding:16px 20px;min-height:104px}
+  .detalle{padding:12px 20px 0}
+  .reserva,.fija{margin-inline:-20px;padding-inline:20px}
+  h2{margin-top:12px}
+  .leyenda{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
